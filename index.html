@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Museo Zoologico</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ═══════════════ SPLASH PAGE ═══════════════ -->
+  <div id="page-lang" class="page active">
+    <div class="splash-wrap">
+      <div class="splash-title">Indice animali<br>Index of animals</div>
+      <div class="splash-sub">Collezione Animali - Animal Collection</div>
+      <div class="splash-prompt" id="splash-prompt">Scegli la tua lingua · Choose your language</div>
+      <div class="splash-btns">
+        <button class="splash-btn primary" onclick="selectLang('it')">Italiano</button>
+        <button class="splash-btn secondary" onclick="selectLang('en')">English</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ ALPHABET PAGE ═══════════════ -->
+  <div id="page-alpha" class="page">
+    <div class="topbar">
+      <button class="tb-btn" onclick="goTo('lang')" title="Home">🏠</button>
+      <div class="tb-logo">
+        <span class="logo-main">Museo Zoologico</span>
+        <small id="tb-subtitle">Indice Animali</small>
+      </div>
+      <div class="lang-pill lang-it">
+        <button id="lpa-it" onclick="switchLang('it')">IT</button>
+        <button id="lpa-en" onclick="switchLang('en')">EN</button>
+      </div>
+    </div>
+    <div class="alpha-body">
+      <div class="alpha-stat" id="alpha-stat">ANIMALI: …</div>
+      <div class="alpha-heading" id="alpha-heading">Scegli una Lettera</div>
+      <div class="alpha-grid" id="alpha-grid"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ LIST PAGE ═══════════════ -->
+  <div id="page-list" class="page">
+    <!-- Floating letter nav arrows -->
+    <button class="nav-arrow left" id="list-prev" onclick="navigateLetter(-1)" disabled>‹</button>
+    <button class="nav-arrow right" id="list-next" onclick="navigateLetter(+1)" disabled>›</button>
+
+    <div class="topbar">
+      <button class="tb-btn" onclick="goTo('alpha')" title="Indice">‹</button>
+      <div class="tb-logo">
+        <span class="logo-main">Museo Zoologico</span>
+        <small id="tb2-subtitle">Indice Animali</small>
+      </div>
+      <div class="lang-pill lang-it">
+        <button id="lpb-it" onclick="switchLang('it')">IT</button>
+        <button id="lpb-en" onclick="switchLang('en')">EN</button>
+      </div>
+    </div>
+    <div class="list-body">
+      <div class="letter-hero" id="list-letter-hero">A</div>
+      <div class="letter-sub" id="list-letter-pos">1 / 20</div>
+      <div class="list-heading" id="list-heading">Animali con la lettera A</div>
+      <div class="animals-grid" id="animals-grid"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ DETAIL PAGE ═══════════════ -->
+  <div id="page-detail" class="page">
+    <div class="topbar">
+      <button class="tb-btn" id="detail-back-btn" title="Indietro">‹</button>
+      <div class="tb-logo">
+        <span class="logo-main">Museo Zoologico</span>
+        <small id="tb3-subtitle">Scheda Animale</small>
+      </div>
+      <div class="lang-pill lang-it">
+        <button id="lpc-it" onclick="switchLang('it')">IT</button>
+        <button id="lpc-en" onclick="switchLang('en')">EN</button>
+      </div>
+    </div>
+
+    <!-- Main scrollable content -->
+    <div id="detail-body" class="detail-body"></div>
+
+    <!-- Fixed bottom nav bar for prev/next animal -->
+    <div class="animal-nav-bar">
+      <button class="animal-nav-arrow" id="detail-prev" onclick="navigateAnimal(-1)" disabled>‹</button>
+      <div class="animal-nav-counter" id="detail-counter">1 / 10</div>
+      <button class="animal-nav-arrow" id="detail-next" onclick="navigateAnimal(+1)" disabled>›</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ ADMIN PAGE ═══════════════ -->
+  <div id="page-admin" class="page">
+    <div class="topbar">
+      <button class="tb-btn" onclick="goTo('alpha')">‹</button>
+      <div class="tb-logo">
+        <span class="logo-main">Museo Zoologico</span>
+        <small id="tb4-subtitle">Pannello Admin</small>
+      </div>
+      <div class="lang-pill lang-it">
+        <button id="lpd-it" onclick="switchLang('it')">IT</button>
+        <button id="lpd-en" onclick="switchLang('en')">EN</button>
+      </div>
+      <button class="logout-btn" onclick="logoutAdmin()" title="Logout">Logout</button>
+    </div>
+    <div class="admin-body">
+      <div class="admin-header-card">
+        <div class="admin-title-block">
+          <div class="at" id="admin-title-main">Gestione Museo</div>
+          <div class="as" id="admin-subtitle-main">Dashboard Amministrativa</div>
+        </div>
+        <div>
+          <div class="admin-stat-val" id="admin-stat-val">0</div>
+          <div class="admin-stat-lbl" id="admin-stat-lbl">Animali nel database</div>
+        </div>
+        <div class="admin-actions">
+          <button id="btn-export-json" class="admin-btn" onclick="exportJSON()">Export JSON</button>
+          <button id="btn-import-json" class="admin-btn" onclick="document.getElementById('import-input').click()">Import JSON</button>
+          <input type="file" id="import-input" accept=".json" style="display:none" onchange="importJSON(event)">
+          <button id="btn-clear-all" class="admin-btn danger" onclick="confirmClearAll()">Svuota</button>
+          <button id="btn-add-animal" class="admin-btn primary" onclick="openAddAnimal()">Aggiungi</button>
+        </div>
+      </div>
+      <div class="admin-search-row">
+        <input class="admin-search-input" type="text" id="admin-search" placeholder="Cerca per nome, latino o classe…"
+          oninput="renderAdminTable()">
+      </div>
+      <div class="admin-count" id="admin-count"></div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th id="admin-th-it">Nome IT</th>
+              <th id="admin-th-en">Nome EN</th>
+              <th id="admin-th-scientific">Nome Scientifico</th>
+              <th id="admin-th-class">Classe</th>
+              <th id="admin-th-status">Conserv.</th>
+              <th id="admin-th-actions">Azioni</th>
+            </tr>
+          </thead>
+          <tbody id="admin-tbody"></tbody>
+        </table>
+        <div id="admin-empty" style="display:none" class="admin-empty">
+          <div id="admin-empty-text" style="font-weight:700">Nessun animale trovato</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════ LOGIN MODAL ═══════════════ -->
+  <div class="modal-overlay" id="modal-login">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-login')">✕</button>
+      <div class="modal-title" id="login-title">Accesso Admin</div>
+      <div class="form-group">
+        <label class="form-label" id="login-password-label">Password</label>
+        <input class="form-input" type="password" id="admin-pwd" placeholder="••••••••"
+          onkeydown="if(event.key==='Enter')doLogin()">
+        <div class="err-msg" id="login-err">Password errata</div>
+      </div>
+      <button class="btn-primary" id="login-submit" style="width:100%;margin-top:.5rem" onclick="doLogin()">Accedi</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ EDIT MODAL ═══════════════ -->
+  <div class="modal-overlay" id="modal-edit">
+    <div class="modal wide">
+      <button class="modal-close" onclick="closeModal('modal-edit')">✕</button>
+      <div class="modal-title" id="edit-modal-title">Modifica Animale</div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label" id="ef-name_it-label">Nome Italiano</label><input class="form-input" id="ef-name_it"
+            placeholder="es. Elefante africano"></div>
+        <div class="form-group"><label class="form-label" id="ef-name_en-label">Nome Inglese</label><input class="form-input" id="ef-name_en"
+            placeholder="es. African Savanna Elephant"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label" id="ef-scientific_name-label">Nome Scientifico</label><input class="form-input"
+            id="ef-scientific_name" placeholder="es. Loxodonta africana"></div>
+        <div class="form-group"><label class="form-label" id="ef-status_code-label">Codice Conservazione</label><input class="form-input"
+            id="ef-status_code" placeholder="LC / NT / VU / EN / CR"></div>
+      </div>
+      <div class="form-group"><label class="form-label" id="ef-description_it-label">Descrizione (Italiano)</label><textarea class="form-textarea"
+          id="ef-description_it" rows="3"></textarea></div>
+      <div class="form-group"><label class="form-label" id="ef-description_en-label">Description (English)</label><textarea class="form-textarea"
+          id="ef-description_en" rows="3"></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label" id="ef-distribution-label">Distribuzione</label><textarea class="form-textarea"
+            id="ef-distribution" rows="2"></textarea></div>
+        <div class="form-group"><label class="form-label" id="ef-dimensions-label">Dimensioni</label><textarea class="form-textarea"
+            id="ef-dimensions" rows="2"></textarea></div>
+      </div>
+      <div class="form-group"><label class="form-label" id="ef-habitat-label">Habitat</label><textarea class="form-textarea" id="ef-habitat"
+          rows="2"></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label" id="ef-more_info_it-label">Altre Info (IT)</label><textarea class="form-textarea"
+            id="ef-more_info_it" rows="2"></textarea></div>
+        <div class="form-group"><label class="form-label" id="ef-more_info_en-label">More Info (EN)</label><textarea class="form-textarea"
+            id="ef-more_info_en" rows="2"></textarea></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label" id="ef-trivia_it-label">Lo sai che… (IT)</label><textarea class="form-textarea"
+            id="ef-trivia_it" rows="2"></textarea></div>
+        <div class="form-group"><label class="form-label" id="ef-trivia_en-label">Did You Know… (EN)</label><textarea class="form-textarea"
+            id="ef-trivia_en" rows="2"></textarea></div>
+      </div>
+      <div class="form-row-3">
+        <div class="form-group"><label class="form-label" id="ef-class-label">Classe</label><input class="form-input" id="ef-class"
+            placeholder="MAMMALIA"></div>
+        <div class="form-group"><label class="form-label" id="ef-order-label">Ordine</label><input class="form-input" id="ef-order"></div>
+        <div class="form-group"><label class="form-label" id="ef-family-label">Famiglia</label><input class="form-input" id="ef-family">
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label" id="ef-iucn_url-label">URL IUCN</label><input class="form-input" id="ef-iucn_url"
+          placeholder="https://www.iucnredlist.org/…"></div>
+      <div class="form-group"><label class="form-label" id="ef-image_url-label">URL Immagine</label><input class="form-input" id="ef-image_url"
+          placeholder="https://example.com/immagine.jpg"></div>
+      <div class="modal-footer">
+        <button class="btn-outline" id="btn-cancel-edit" onclick="closeModal('modal-edit')">Annulla</button>
+        <button class="btn-danger" id="btn-delete-animal" onclick="deleteAnimal()" style="display:none">Elimina</button>
+        <button class="btn-primary" id="btn-save-animal" onclick="saveAnimal()">Salva</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  
+
+  <script src="script.js"></script>
+</body>
+
+</html>
